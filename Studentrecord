@@ -1,0 +1,154 @@
+// Date: 12.08.2026
+// Last update: 12.08.2026
+// Purpose: Lab Student Record Management System
+
+#include <iostream>
+#include <string> //needed for getline
+#include <iomanip> //required for setw
+#include <cmath> // for math operations
+//#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+struct Student {
+    string name;
+    int id;
+    double scores[3];//array defined in struct, named prog with size 3
+    double average;
+};
+
+const int MAX_STUDENT = 2;
+const int MAX_SCORE = 3;
+
+void displayMenu(Student s[], int size);
+
+void getStudents(Student s[], int size){
+    for (int i = 0; i < size; i++){
+        cout << endl;
+        cout << "\nEnter data for student: " << i + 1 << endl;
+        
+        cout << "Name: ";
+        cin >> s[i].name;
+        
+        cout << "ID: ";
+        cin >> s[i].id;
+        
+        cout << "Enter 3 programming assignment scores: ";
+        for (int j = 0; j < 3; j++){
+            cin >> s[i].scores[j];
+        }
+    }
+    cout << endl;
+}
+
+void GetStudentAvg(Student s[], int size){
+    for (int i = 0; i < size; ++i){
+        double sum = 0;
+        for (int j = 0; j < MAX_SCORE; j++){
+            sum = sum + s[i].scores[j];
+        }
+        s[i].average = sum / MAX_SCORE;
+        cout << s[i].average << endl;
+    }
+}
+
+void printStudents(const Student s[], int size){
+    for (int i = 0; i < size; i++){
+        cout << "Name: " << s[i].name << " ID: " << s[i].id << " " << endl;
+        cout << "Scores: ";
+        for (int j = 0; j < 3; j++)
+            cout << s[i].scores[j] << ", ";
+        cout << endl;
+        }
+}
+
+void findStudent(Student s[], int size){
+    int search;
+    string searchNAME;
+    cout << "Enter the ID number: ";
+    cin >> search;
+    for (int i = 0; i < size; ++i) {
+        if (search == s[i].id) {
+            cout << "Your search is: Student " << i << endl;
+            return;
+        }
+    }
+    cout << "That number does not exist in this array!" << endl;
+}
+
+int findStudentMaxAvg(const Student s[], int size){
+    int max = 0;
+    for (int i = 1; i < size; i++){
+        if (s[i].average > s[max].average){
+            max = i;
+        }
+    }
+    return max;
+}
+
+void displayPassingStudents(Student s[], int size){
+    for (int i = 0; i < size; i++){
+        int pass = i;
+        if (s[i].average >= 70){
+            pass = i;
+            cout << "Students that are passing are:" << endl;
+            cout << "Name: "<< s[i].name << " ID: " << s[i].id << "Average Score: " << s[i].average << endl;
+        }
+    }
+}
+
+int main() {
+    Student s[MAX_STUDENT];
+    
+    displayMenu(s, MAX_STUDENT);
+    
+    return 0;
+}
+
+void displayMenu(Student s[], int size){
+    cout << "=======Student Record Management System=======" << endl;
+    int program;
+    do {
+        cout << "1. Enter Student Information\n2. Calculate Student Averages\n3. Display All Students\n4. Search for a Student\n5. Display Student with Highest Average\n6. Display Passing Students\n7. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> program;
+        cout << endl;
+        if (program == 1){
+            getStudents(s, MAX_STUDENT);
+
+            cout << endl;
+        }
+        else if (program == 2){
+            cout << "The student averages are:" << endl;
+            GetStudentAvg(s, MAX_STUDENT);
+            cout << endl;
+        }
+        else if (program == 3){
+            printStudents(s, MAX_STUDENT);
+            cout << endl;
+        }
+        else if (program == 4){
+            findStudent(s, MAX_STUDENT);
+            cout << endl;
+        }
+        else if (program == 5){
+            int maxIndex = findStudentMaxAvg(s, MAX_STUDENT);
+            cout << "Student: " << s[maxIndex].name << endl;
+            cout << "Highest Average: " << s[maxIndex].average << endl;
+            cout << endl;
+        }
+        else if (program == 6){
+            displayPassingStudents(s, size);
+        }
+        else if (program <= 0){
+            cout << "Error :(" << endl;
+            break;
+        }
+        else if (program >= 7){
+            cout << "Error :(" << endl;
+            break;
+        }
+        
+    } while (program != 7);
+}
